@@ -1,0 +1,7 @@
+node_modules/
+vorschau/
+ausgabe/
+arbeitsblaetter/
+*.pdf
+!arbeitsblatt/references/beispiel_rekursion.pdf
+!arbeitsblatt/beispiele/*.pdf

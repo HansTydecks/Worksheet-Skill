@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>THEMA – Arbeitsblatt</title>
+<!--
+  VORLAGE + BAUSTEINKATALOG
+  ─────────────────────────
+  Diese Datei kopieren, Inhalte ersetzen, nicht benötigte Bausteine löschen.
+  worksheet.css und Schriften fügt scripts/render.cjs automatisch ein – hier nichts verlinken.
+
+  <body>-Attribute:
+    data-fach   Kicker oben auf jeder Seite, z. B. "Biologie · Stoffwechsel"
+    data-thema  Kurzthema für die Fußzeile, z. B. "Fotosynthese"
+    data-url    NUR wenn der Nutzer eine Website/Unterseite angegeben hat (sonst Attribut weglassen)
+    class="afb-sichtbar"  optional: AFB-Kennzeichnung auch im Schülerblatt zeigen
+
+  Lösungen:  <span class="loes">…</span> (inline) bzw. in .linien / .codefeld .zeilen / Tabellenzellen.
+             Im Arbeitsblatt unsichtbar, Platz bleibt reserviert → beide PDFs haben exakt dasselbe Layout.
+  SVG-Lösungen: <text class="loes">…</text> bzw. <g class="loes">…</g>
+-->
+</head>
+<body data-fach="FACH · BEREICH" data-thema="THEMA" data-url="https://example.org/thema">
+
+<!-- ═════════════════════════════════════════ SEITE 1 ═══ -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Seitentitel: worum es auf dieser Seite geht</h1></div>
+  </header>
+
+  <main class="inhalt">
+
+    <!-- LERNZIELE: ein Satz, „Ich kann …“, nur auf Seite 1 -->
+    <p class="ziele"><b>Ziele:</b> Ich kann … beschreiben, … erklären und … anwenden.</p>
+
+    <!-- EINSTIEG: graue Box, links Grafik, rechts Impuls. Ohne Bild: class="einstieg ohne-bild" -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="110" viewBox="0 0 220 110" aria-label="Beschreibung der Grafik">
+          <rect x="10" y="20" width="80" height="70" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <rect x="120" y="20" width="80" height="70" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="50" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#1F63C6">Vorher</text>
+          <text x="160" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="#C77A0A">Nachher</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Titel des Impulses <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Kurzer Impuls, der neugierig macht und an Vorwissen anknüpft. <b>Schlüsselbegriffe</b> fett.</p>
+        <p><b class="op">Beschreibe</b> die Unterschiede zwischen den beiden Abbildungen.</p>
+      </div>
+    </div>
+
+    <!-- AUFGABE mit Teilaufgaben, Schreiblinien, AFB, Sozialform -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A1</span><h2>Titel der Aufgabe</h2><span class="zusatz">optionaler Zusatz</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div>
+      </header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> drei Merkmale von … <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Lösung, die auf die Linien passt.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum … <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Ausführlichere Lösung bzw. Erwartungshorizont.</span></div>
+    </section>
+
+    <!-- MATERIAL + LÜCKENTEXT mit Wortspeicher -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A2</span><h2>Lückentext</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div>
+      </header>
+      <div class="spalten-60-40">
+        <div>
+          <p><b class="op">Vervollständige</b> den Text mit den Begriffen aus dem Wortspeicher.</p>
+          <p class="lueckentext">Der erste Satz enthält eine <span class="luecke" style="--b:24mm"><span class="loes">Lücke</span></span>, der zweite Satz eine weitere <span class="luecke"><span class="loes">Lücke</span></span>. So entsteht ein <span class="luecke"><span class="loes">Merksatz</span></span> für die Mitschrift.</p>
+        </div>
+        <div class="wortspeicher"><span class="titel">Wortspeicher</span><span>Lücke</span><span>Merksatz</span><span>Ablenker</span></div>
+      </div>
+    </section>
+
+    <!-- MERKKASTEN: ersetzt die Mitschrift, gern mit Lücken -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Kernbegriff</div>
+      <p>Ein <b>Fachbegriff</b> ist <span class="luecke" style="--b:50mm"><span class="loes">die präzise Definition</span></span>. Er gilt immer dann, wenn <span class="luecke" style="--b:40mm"><span class="loes">die Bedingung erfüllt ist</span></span>.</p>
+    </div>
+
+    <!-- ZUORDNEN + ANKREUZEN -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A3</span><h2>Zuordnen und Ankreuzen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div>
+      </header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Begriff die passende Erklärung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 1 Begriff eins</div>
+        <div class="eintrag"><b>A</b> Erklärung, die zu Begriff zwei passt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 2 Begriff zwei</div>
+        <div class="eintrag"><b>B</b> Erklärung, die zu Begriff eins passt</div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Kreuze</b> die zutreffenden Aussagen <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="ankreuzen">
+        <span class="richtig">Diese Aussage ist richtig.</span>
+        <span>Diese Aussage ist falsch.</span>
+        <span class="richtig">Auch diese Aussage ist richtig.</span>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+<!-- ═════════════════════════════════════════ SEITE 2 ═══ -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Zweiter Seitentitel</h1></div>
+  </header>
+  <main class="inhalt">
+
+    <!-- TABELLE (Vergleich) + INFO-MATERIAL mit Quelle -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A4</span><h2>Vergleich</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div>
+      </header>
+      <div class="info mb">Kurzer Materialtext oder ein Zitat, auf das sich die Aufgabe bezieht.<span class="quelle">Quelle: Autor, Titel, Jahr</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> A und B anhand der Kriterien. <span class="afb">AFB II</span></p>
+      <table class="raster">
+        <tr><th style="width:30%">Kriterium</th><th>A</th><th>B</th></tr>
+        <tr><td>Kriterium 1</td><td><span class="loes">…</span></td><td><span class="loes">…</span></td></tr>
+        <tr><td>Kriterium 2</td><td><span class="loes">…</span></td><td><span class="loes">…</span></td></tr>
+      </table>
+      <div class="tipp mt"><b>Tipp:</b> Gestufte Hilfe, falls die Aufgabe zu schwer ist.</div>
+    </section>
+
+    <!-- GLEICHUNG / FALLUNTERSCHEIDUNG, CODE, CODEFELD (Informatik/Mathe) -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A5</span><h2>Formeln und Code</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div>
+      </header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">beispiel</span>(n):
+    <span class="c"># Kommentar</span>
+    <span class="k">return</span> n * <span class="z">2</span></pre>
+          <div class="fall mt">
+            <span class="lhs">f(n) =</span><span class="klammer"></span>
+            <div class="zeilen">
+              <div class="zeile"><span class="feld-l"><span class="loes">0</span></span><span class="bed">für n = 0</span></div>
+              <div class="zeile"><span class="feld-l"><span class="loes">f(n − 1) + 2</span></span><span class="bed">für n &gt; 0</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Funktion. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> funktion(n):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if n == 0:
+        return 0
+    return funktion(n - 1) + 2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREIE FLÄCHE (Skizze), AUSTAUSCH -->
+    <section class="aufgabe">
+      <header>
+        <span class="badge">A6</span><h2>Skizze und Austausch</h2>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div>
+      </header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Skizziere</b> den Ablauf als Diagramm. <span class="afb">AFB II</span></p>
+      <div class="feld kariert" style="--h:32mm; margin-left:19px"><span class="loes">Erwartung: Diagramm mit …</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Stellt</b> euch eure Skizzen gegenseitig <b class="op">vor</b> und <b class="op">beurteilt</b>, welche Darstellung verständlicher ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Kriterien: Vollständigkeit, Übersichtlichkeit, Fachsprache.</span></div>
+    </section>
+
+    <!-- REFLEXION: Selbsteinschätzung + Satzanfang -->
+    <section class="aufgabe wachsen">
+      <header>
+        <span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div>
+      </header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… den Fachbegriff erklären.</td><td></td><td></td><td></td></tr>
+        <tr><td>… die Methode auf ein neues Beispiel anwenden.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Notiere</b>, was dir heute noch unklar ist. <span class="satzanfang">Mir ist noch nicht klar, warum …</span></p>
+      <div class="linien" style="--z:2"></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,482 @@
+/* ==========================================================================
+   Arbeitsblatt-Designsystem
+   Wird von scripts/render.cjs automatisch in jedes Arbeitsblatt eingefügt.
+   Arbeitsblätter verwenden NUR die hier definierten Klassen (siehe vorlage.html).
+   ========================================================================== */
+
+@page { size: A4; margin: 0; }
+
+:root {
+  /* Palette – siehe references/grafiken.md (Graustufenwerte geprüft) */
+  --navy:   #1F2433;   /* Text, Badges, Rahmen kräftig   – Grau ≈ 14 % */
+  --text:   #1F2433;
+  --grau:   #5B6272;   /* Nebentext                       – Grau ≈ 38 % */
+  --hell:   #8A909C;   /* Hinweise, Bedingungen           */
+  --linie:  #A3A9B5;   /* Schreiblinien (druckt sicher)   */
+  --rahmen: #D5D9E1;   /* Kartenrahmen                    */
+  --flaeche:#F3F4F7;   /* Einstiegs-/Kopfflächen          */
+
+  /* Grauwerte (0 = schwarz, 100 = weiß) im S/W-Druck – Abstände ≥ 13 Punkte */
+  --blau:   #3F8CF0;   /* Grau 50 */
+  --gruen:  #1E8449;   /* Grau 37 */
+  --orange: #F2A12E;   /* Grau 67 */
+  --rot:    #D64545;   /* Grau 44 – nur für Fehler/Warnung, nicht neben Grün */
+  /* Textvarianten (dunkler, für Schrift auf Weiß) */
+  --blau-text:   #1F63C6;
+  --gruen-text:  #1E8449;
+  --orange-text: #C77A0A;
+  --lila:   #8A3FD1;   /* Code-Schlüsselwörter */
+
+  --blau-hell:   #EAF2FD;
+  --gruen-hell:  #E6F4EC;
+  --orange-hell: #FDF2E0;
+  --rot-hell:    #FBEAEA;
+
+  --loesung: #C0262D;  /* Farbe der Musterlösung */
+
+  --zeile: 25px;       /* Abstand der Schreiblinien */
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  background: #e9ebef;
+}
+
+/* ---------- Seite ---------------------------------------------------------- */
+
+.seite {
+  width: 210mm;
+  height: 297mm;
+  padding: 8mm 13mm 6mm 13mm;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+  position: relative;
+}
+.seite:last-child { break-after: auto; page-break-after: auto; }
+
+@media screen {
+  .seite { margin: 10mm auto; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+}
+@media print {
+  body { background: #fff; }
+}
+
+/* Kopf */
+.kopf {
+  border-bottom: 2.5px solid var(--navy);
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+  flex: none;
+}
+.kicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--grau);
+  margin-bottom: 3px;
+}
+.titelzeile { display: flex; align-items: baseline; gap: 12px; }
+.titelzeile h1 {
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 0;
+  flex: 1;
+}
+.seitenzahl { font-size: 11px; color: var(--grau); white-space: nowrap; }
+.ml-badge {
+  display: none;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--loesung); border: 1.5px solid var(--loesung); border-radius: 4px;
+  padding: 1px 6px; white-space: nowrap; align-self: center;
+}
+body.loesung .ml-badge { display: inline-block; }
+
+/* Inhalt */
+.inhalt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Fuß */
+.fuss {
+  flex: none;
+  margin-top: 10px;
+  border-top: 1px solid var(--rahmen);
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--grau);
+}
+.fuss a { color: var(--grau); text-decoration: none; }
+
+/* ---------- Lernziele ------------------------------------------------------ */
+
+.ziele { font-size: 11.5px; color: var(--grau); margin: 0; }
+.ziele b { color: var(--text); font-weight: 600; }
+
+/* ---------- Text-Grundlagen ----------------------------------------------- */
+
+p { margin: 0 0 6px 0; }
+p:last-child { margin-bottom: 0; }
+b, strong { font-weight: 600; }
+.op { font-weight: 700; }                 /* Operator: immer fett */
+em { font-style: italic; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+code, .mono, pre, .codefeld, .fall .lhs, .fall .feld-l, svg .mono { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+.klein { font-size: 11.5px; color: var(--grau); }
+.blau  { color: var(--blau-text);   font-weight: 600; }
+.gruen { color: var(--gruen-text);  font-weight: 600; }
+.orange{ color: var(--orange-text); font-weight: 600; }
+.rot   { color: var(--rot);    font-weight: 600; }
+.mt { margin-top: 10px; }
+.mt-s { margin-top: 5px; }
+.mb { margin-bottom: 10px; }
+
+/* Raster */
+.spalten   { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.spalten-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+.spalten-40-60 { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; align-items: start; }
+.spalten-60-40 { display: grid; grid-template-columns: 3fr 2fr; gap: 22px; align-items: start; }
+.wachsen { flex: 1; }   /* Karte füllt Restplatz der Seite */
+
+/* ---------- Badges -------------------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  letter-spacing: .02em;
+}
+
+/* ---------- Einstiegsbox -------------------------------------------------- */
+
+.einstieg {
+  background: var(--flaeche);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.einstieg.ohne-bild { grid-template-columns: 1fr; }
+.einstieg h2 { font-size: 14.5px; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Aufgabenkarte ------------------------------------------------- */
+
+.aufgabe {
+  border: 1px solid var(--rahmen);
+  border-radius: 8px;
+  padding: 9px 15px 10px 15px;
+  break-inside: avoid;
+}
+.aufgabe > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+.aufgabe > header h2 { font-size: 14.5px; font-weight: 700; margin: 0; }
+.aufgabe > header .zusatz { font-size: 11.5px; color: var(--grau); font-weight: 400; }
+.aufgabe > header .rechts { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+/* Sozialform-Kennzeichnung mit Icon */
+.sozial {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 500; color: var(--grau);
+  white-space: nowrap;
+}
+.sozial::before {
+  content: ""; width: 16px; height: 16px; flex: none;
+  background: var(--navy);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
+.sozial.einzel  { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z'/%3E%3C/svg%3E"); }
+.sozial.partner { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='7.5' cy='7.5' r='3.5'/%3E%3Ccircle cx='16.5' cy='7.5' r='3.5'/%3E%3Cpath d='M1 20c0-3.9 2.9-7 6.5-7s6.5 3.1 6.5 7zM10 20c0-3.9 2.9-7 6.5-7S23 16.1 23 20z'/%3E%3C/svg%3E"); }
+.sozial.gruppe  { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5' cy='9' r='2.8'/%3E%3Ccircle cx='19' cy='9' r='2.8'/%3E%3Ccircle cx='12' cy='6.5' r='3.5'/%3E%3Cpath d='M0 20c0-3 2.2-5.5 5-5.5 1 0 1.9.3 2.7.8C6.6 16.6 6 18.2 6 20zM24 20c0-3-2.2-5.5-5-5.5-1 0-1.9.3-2.7.8 1.1 1.3 1.7 2.9 1.7 4.7zM6.5 21c0-3.6 2.5-8 5.5-8s5.5 4.4 5.5 8z'/%3E%3C/svg%3E"); }
+.sozial.austausch { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h14a3 3 0 013 3v5a3 3 0 01-3 3H11l-4 4v-4H3a2 2 0 01-2-2V6a2 2 0 012-2z' opacity='.45'/%3E%3Cpath d='M9 9h12a2 2 0 012 2v6a2 2 0 01-2 2h-2v3l-3.5-3H9a2 2 0 01-2-2v-6a2 2 0 012-2z'/%3E%3C/svg%3E"); }
+.sozial.reflexion { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a8 8 0 00-4.8 14.4c.5.4.8 1 .8 1.6V18h8v-1c0-.6.3-1.2.8-1.6A8 8 0 0012 1zM8 20h8v1.5a1.5 1.5 0 01-1.5 1.5h-5A1.5 1.5 0 018 21.5z'/%3E%3C/svg%3E"); }
+.sozial.plenum { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3h20v12H2z' opacity='.45'/%3E%3Ccircle cx='6' cy='18' r='2.2'/%3E%3Ccircle cx='12' cy='18' r='2.2'/%3E%3Ccircle cx='18' cy='18' r='2.2'/%3E%3Cpath d='M2.5 24c0-2 1.6-3.4 3.5-3.4S9.5 22 9.5 24zM8.5 24c0-2 1.6-3.4 3.5-3.4s3.5 1.4 3.5 3.4zM14.5 24c0-2 1.6-3.4 3.5-3.4s3.5 1.4 3.5 3.4z'/%3E%3C/svg%3E"); }
+
+/* AFB-Kennzeichnung: auf dem Schülerblatt nur mit body.afb-sichtbar, in der Musterlösung immer */
+/* Platz wird immer reserviert, damit AB und Musterlösung exakt gleich umbrechen */
+.afb {
+  display: inline-block;
+  visibility: hidden;
+  font-size: 9.5px; font-weight: 600; color: var(--grau); line-height: 1.3;
+  border: 1px solid var(--rahmen); border-radius: 3px; padding: 0 4px;
+  white-space: nowrap;
+}
+body.afb-sichtbar .afb { visibility: visible; }
+body.loesung .afb { visibility: visible; color: var(--loesung); border-color: #E3A5A8; }
+
+/* Teilaufgaben a) b) c) mit hängendem Einzug */
+.teil { padding-left: 19px; text-indent: -19px; margin: 0 0 5px 0; position: relative; }
+.teil > .tb:first-child { font-weight: 700; display: inline-block; width: 19px; text-indent: 0; }
+/* AFB steht rechts in der ersten Zeile der Teilaufgabe und erzeugt nie eine zusätzliche Zeile */
+.teil .afb { text-indent: 0; position: absolute; right: 0; top: 2px; }
+.teil:has(.afb) { padding-right: 42px; }
+.teil + .linien, .teil + .lueckentext { margin-top: -4px; }
+* + .teil { margin-top: 8px; }
+
+/* ---------- Schreibflächen ------------------------------------------------ */
+
+/* Schreiblinien: <div class="linien" style="--z:3"></div> */
+.linien {
+  --z: 2;
+  height: calc(var(--z) * var(--zeile));
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--zeile) - 1.5px), var(--linie) calc(var(--zeile) - 1.5px) calc(var(--zeile) - .5px), transparent calc(var(--zeile) - .5px) var(--zeile));
+  line-height: var(--zeile);
+  padding: 0 2px;
+  margin: 2px 0 4px 0;
+  overflow: hidden;
+}
+.linien.eingerueckt { margin-left: 19px; }
+.linien .loes { display: block; line-height: var(--zeile); position: relative; top: 3px; }
+
+/* Kästchen/Freifläche, z. B. für Skizzen: <div class="feld" style="--h:40mm"></div> */
+.feld {
+  height: var(--h, 30mm);
+  border: 1px solid var(--rahmen);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.feld.kariert {
+  background-image:
+    linear-gradient(to right, #E3E6EC 1px, transparent 1px),
+    linear-gradient(to bottom, #E3E6EC 1px, transparent 1px);
+  background-size: 5mm 5mm;
+  background-position: -1px -1px;
+}
+
+/* Inline-Lücke: <span class="luecke" style="--b:28mm"><span class="loes">Wort</span></span> */
+.luecke {
+  display: inline-block;
+  min-width: var(--b, 26mm);
+  border-bottom: 1.2px solid var(--navy);
+  line-height: 1.25;
+  text-align: center;
+  padding: 0 3px;
+  text-indent: 0;
+}
+.lueckentext { line-height: 2.15; }
+
+/* Wortspeicher für Lückentexte */
+.wortspeicher {
+  display: flex; flex-wrap: wrap; gap: 6px 8px;
+  border: 1px dashed var(--linie); border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.wortspeicher .titel { font-weight: 600; color: var(--grau); margin-right: 4px; }
+.wortspeicher span:not(.titel) { border: 1px solid var(--rahmen); border-radius: 4px; padding: 1px 7px; background: #fff; }
+
+/* Begriffsfelder (Definitionen, 2-spaltig) */
+.begriffe { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; row-gap: 8px; }
+.begriffe .begriff { font-weight: 600; font-size: 13px; }
+.begriffe .begriff .zusatz { font-weight: 400; color: var(--grau); font-size: 12px; }
+
+/* Fallunterscheidung / Gleichungsgerüst
+   <div class="fall"><span class="lhs">f(n) =</span><span class="klammer"></span>
+     <div class="zeilen"><div class="zeile"><span class="feld-l"><span class="loes">…</span></span><span class="bed">für n = 1</span></div>…</div></div> */
+.fall { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.fall .lhs { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.fall .klammer {
+  width: 12px; align-self: stretch; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60' preserveAspectRatio='none'%3E%3Cpath d='M10 1C5 1 6 8 6 18s0 10-5 12c5 2 5 2 5 12s-1 17 4 17' fill='none' stroke='%231F2433' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.fall .zeilen { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.fall .zeile { display: flex; align-items: flex-end; gap: 10px; }
+.fall .feld-l {
+  flex: 1; min-height: 24px; border-bottom: 1.4px solid var(--navy);
+  font-family: var(--mono); font-size: 12.5px; padding: 0 4px;
+}
+.fall .bed { font-size: 12px; color: var(--grau); white-space: nowrap; min-width: 62px; position: relative; top: -10px; }
+
+/* ---------- Code ---------------------------------------------------------- */
+
+pre.code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  background: var(--flaeche);
+  border-left: 4px solid var(--blau);
+  border-radius: 0 6px 6px 0;
+  padding: 9px 14px;
+  margin: 0;
+  white-space: pre;
+  color: var(--text);
+}
+pre.code.fehler { border-left-color: var(--rot); }
+pre.code.gut    { border-left-color: var(--gruen); }
+pre.code.neutral{ border-left-color: var(--linie); }
+pre.code .k { color: var(--lila); font-weight: 700; }   /* Schlüsselwort */
+pre.code .s { color: #1E7A45; }                         /* String */
+pre.code .c { color: var(--hell); font-style: italic; } /* Kommentar */
+pre.code .z { color: #B76A00; }                         /* Zahl */
+pre.code .f { color: #1F5FB8; }                         /* Funktionsname */
+
+/* Code-Schreibfeld mit gestrichelten Zeilen */
+.codefeld {
+  border: 1px solid var(--rahmen);
+  border-radius: 6px;
+  padding: 8px 12px 10px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.codefeld .kopfzeile { line-height: 1.6; white-space: pre; }
+.codefeld .k { color: var(--lila); font-weight: 700; }
+.codefeld .zeilen {
+  --z: 3;
+  height: calc(var(--z) * 26px);
+  position: relative;
+}
+/* gestrichelte Linie am Fuß jeder Zeile */
+.codefeld .zeilen::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(to right, var(--linie) 55%, transparent 55%);
+  background-size: 6px 26px;
+  -webkit-mask: repeating-linear-gradient(to bottom, transparent 0 25px, #000 25px 26px);
+          mask: repeating-linear-gradient(to bottom, transparent 0 25px, #000 25px 26px);
+}
+.codefeld .zeilen .loes { white-space: pre; line-height: 26px; display: block; position: relative; top: -3px; }
+
+/* ---------- Tabellen ------------------------------------------------------ */
+
+table.raster {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.raster th, table.raster td {
+  border: 1px solid #C6CBD4;
+  padding: 2px 9px;
+  height: 22px;
+  text-align: left;
+  vertical-align: middle;
+}
+table.raster th { background: var(--flaeche); font-weight: 600; }
+table.raster td.k, table.raster th.k { font-weight: 600; background: var(--flaeche); }
+table.raster.zentriert td:not(:first-child) { text-align: center; }
+table.raster.hoch td { height: 36px; }
+table.raster .mono, table.raster td.mono { font-family: var(--mono); font-size: 12px; }
+
+/* ---------- Kästen -------------------------------------------------------- */
+
+/* Merkkasten: ersetzt die Mitschrift. Enthält oft Lücken. */
+.merke {
+  border: 1.5px solid var(--navy);
+  border-radius: 8px;
+  padding: 11px 16px 12px 16px;
+  position: relative;
+}
+.merke > .merke-titel {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 14px; margin-bottom: 5px;
+}
+
+/* Info-/Materialkasten (Text, Quelle, Definition) */
+.info {
+  background: var(--flaeche);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+}
+.info .quelle { display: block; margin-top: 4px; font-size: 10.5px; color: var(--grau); }
+
+/* Tipp, klein, für gestufte Hilfen */
+.tipp {
+  font-size: 11.5px; color: var(--grau);
+  border-left: 3px solid var(--linie); padding: 2px 0 2px 9px;
+}
+.tipp b:first-child { color: var(--text); }
+
+/* Multiple Choice / Ankreuzen */
+.ankreuzen { display: flex; flex-direction: column; gap: 5px; margin: 4px 0 4px 19px; }
+.ankreuzen.nebeneinander { flex-direction: row; flex-wrap: wrap; gap: 6px 26px; }
+.ankreuzen > span { display: flex; align-items: flex-start; gap: 8px; }
+.ankreuzen > span::before {
+  content: ""; width: 12px; height: 12px; border: 1.3px solid var(--navy); border-radius: 2px;
+  flex: none; margin-top: 2px;
+}
+body.loesung .ankreuzen > span.richtig::before {
+  background: var(--loesung); border-color: var(--loesung);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+/* Zuordnen: zwei Spalten, Buchstaben in Kästchen eintragen */
+.zuordnen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; font-size: 12.5px; }
+.zuordnen .eintrag { display: flex; align-items: center; gap: 8px; }
+.kaestchen {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border: 1.3px solid var(--navy); border-radius: 3px; flex: none;
+  font-weight: 700; font-size: 12px;
+}
+
+/* Selbsteinschätzung / Reflexion */
+table.skala { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.skala th { font-size: 11px; font-weight: 600; color: var(--grau); text-align: center; padding: 0 4px 4px; white-space: nowrap; }
+table.skala th:first-child { text-align: left; }
+table.skala td { border-top: 1px solid var(--rahmen); padding: 6px 4px; }
+table.skala td:not(:first-child) { text-align: center; width: 70px; }
+table.skala td:not(:first-child)::before {
+  content: ""; display: inline-block; width: 13px; height: 13px; border: 1.3px solid var(--navy); border-radius: 50%;
+}
+
+/* Satzanfänge für Reflexion/Austausch */
+.satzanfang { color: var(--grau); font-style: italic; }
+
+/* ---------- Grafiken ------------------------------------------------------ */
+
+figure { margin: 0; }
+figure svg, .aufgabe svg, .einstieg svg, .merke svg { display: block; max-width: 100%; height: auto; }
+figcaption { font-size: 11px; color: var(--grau); margin-top: 4px; }
+svg text { font-family: var(--sans); }
+svg .mono, svg .mono text { font-family: var(--mono); }
+
+/* ---------- Musterlösung -------------------------------------------------- */
+
+.loes { visibility: hidden; }
+body.loesung .loes {
+  visibility: visible;
+  color: var(--loesung);
+  font-weight: 500;
+}
+/* Lösungsinhalt, der nur in der Musterlösung erscheint und KEINEN Platz im AB belegt
+   (z. B. Erwartungshorizont neben einer Aufgabe). Sparsam verwenden: verändert das Layout. */
+.nur-loesung { display: none; }
+body.loesung .nur-loesung { display: block; color: var(--loesung); font-size: 11.5px; }
+body.loesung span.nur-loesung { display: inline; }
+/* In SVG-Grafiken: <text class="loes">…</text> */
+svg .loes { visibility: hidden; }
+body.loesung svg .loes { visibility: visible; fill: var(--loesung); }

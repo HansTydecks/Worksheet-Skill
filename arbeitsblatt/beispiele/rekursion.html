@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rekursion – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden von scripts/render.cjs eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen" data-thema="Rekursion" data-url="https://tinfo.space/rekursion">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rekursion: Probleme auf sich selbst zurückführen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Rekursion, Basisfall und Rekursionsschritt definieren, eine Rekursionsgleichung aufstellen und rekursive Aufrufe nachverfolgen.</p>
+
+    <!-- Einstieg mit Merkbild -->
+    <div class="einstieg">
+      <figure>
+        <svg width="290" height="122" viewBox="0 0 290 122" aria-label="Vier ineinander passende Matrjoschka-Puppen">
+          <defs>
+            <g id="puppe">
+              <path d="M-28 0 L28 0 C32 -25 26 -52 13 -62 A15 15 0 1 0 -13 -62 C-26 -52 -32 -25 -28 0 Z" fill="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+              <circle cx="0" cy="-71" r="7.5" fill="none" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
+              <path d="M-26.5 -40 Q0 -33 26.5 -40" fill="none" stroke-width="1.1" stroke-dasharray="3 2.5" vector-effect="non-scaling-stroke"/>
+            </g>
+          </defs>
+          <line x1="4" y1="104" x2="215" y2="104" stroke="#A3A9B5" stroke-width="1"/>
+          <use href="#puppe" transform="translate(36 104) scale(1)" stroke="#1F2433"/>
+          <use href="#puppe" transform="translate(102 104) scale(.78)" stroke="#1F2433"/>
+          <use href="#puppe" transform="translate(155 104) scale(.58)" stroke="#1F2433"/>
+          <use href="#puppe" transform="translate(194 104) scale(.38)" stroke="#1E8449"/>
+          <g font-size="12" font-weight="700" text-anchor="middle" fill="#1F2433">
+            <text x="36" y="92">4</text><text x="102" y="94">3</text><text x="155" y="96">2</text>
+            <text x="194" y="99" fill="#1E8449">1</text>
+          </g>
+          <!-- Lösung -->
+          <g class="loes" font-size="10.5" font-weight="600">
+            <path d="M80 112 L80 117 L172 117 L172 112" fill="none" stroke="#C0262D" stroke-width="1.2"/>
+            <text x="126" y="12" text-anchor="middle" class="loes">Teilproblem</text>
+            <path d="M126 16 L104 36 M126 16 L152 58" stroke="#C0262D" stroke-width="1" fill="none"/>
+            <text x="212" y="66" class="loes">Basisfall =</text>
+            <text x="212" y="78" class="loes">Abbruch der</text>
+            <text x="212" y="90" class="loes">Wiederholung</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Merkbild Matrjoschka <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Jede Puppe enthält eine <b>kleinere Version ihrer selbst</b> – bis zur kleinsten, die sich nicht mehr öffnen lässt.</p>
+        <p><b class="op">Beschrifte</b> das Bild mit den Begriffen <b>Teilproblem</b>, <b>Basisfall</b> und <b>Abbruch der Wiederholung</b>.</p>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Strukturanalyse: die Würfeltreppe</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <figure>
+          <div class="mono" style="font-size:12.5px;margin-bottom:8px">summe(4) = 1 + 2 + 3 + 4</div>
+          <svg width="210" height="132" viewBox="-8 -8 210 132" aria-label="Würfeltreppe aus 1, 2, 3 und 4 Würfeln">
+            <g stroke="#fff" stroke-width="0">
+              <rect x="0" y="0" width="26" height="26" rx="1.5" fill="#1E8449"/>
+              <rect x="0" y="30" width="26" height="26" rx="1.5" fill="#3F8CF0"/><rect x="30" y="30" width="26" height="26" rx="1.5" fill="#3F8CF0"/>
+              <rect x="0" y="60" width="26" height="26" rx="1.5" fill="#3F8CF0"/><rect x="30" y="60" width="26" height="26" rx="1.5" fill="#3F8CF0"/><rect x="60" y="60" width="26" height="26" rx="1.5" fill="#3F8CF0"/>
+              <rect x="0" y="98" width="26" height="26" rx="1.5" fill="#F2A12E"/><rect x="30" y="98" width="26" height="26" rx="1.5" fill="#F2A12E"/><rect x="60" y="98" width="26" height="26" rx="1.5" fill="#F2A12E"/><rect x="90" y="98" width="26" height="26" rx="1.5" fill="#F2A12E"/>
+            </g>
+            <rect x="-6" y="-6" width="98" height="98" rx="6" fill="none" stroke="#3F8CF0" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="27" y1="13" x2="112" y2="13" stroke="#1E8449" stroke-width="1.2"/>
+            <text x="116" y="17.5" font-size="12.5" font-weight="600" fill="#1E8449">Basisfall</text>
+            <text x="104" y="52" font-size="12.5" font-weight="600" fill="#1F63C6" class="mono">summe(3)</text>
+            <text x="126" y="116" font-size="13" font-weight="700" fill="#C77A0A">+ 4</text>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b>, wie sich eine Treppe mit <em>n</em> Stufen aus einer kleineren Treppe zusammensetzen lässt. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Eine Treppe mit <em>n</em> Stufen besteht aus der Treppe mit <em>n</em> − 1 Stufen und einer neuen untersten Reihe mit <em>n</em> Würfeln.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Stelle</b> die Rekursionsgleichung <b class="op">auf</b>. <span class="afb">AFB II</span></p>
+          <div class="fall" style="margin-left:19px">
+            <span class="lhs">summe(n) =</span><span class="klammer"></span>
+            <div class="zeilen">
+              <div class="zeile"><span class="feld-l"><span class="loes">1</span></span><span class="bed">für n = 1</span></div>
+              <div class="zeile"><span class="feld-l"><span class="loes">summe(n − 1) + n</span></span><span class="bed">für n &gt; 1</span></div>
+            </div>
+          </div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Markiere</b> in deiner Gleichung den Basisfall <span class="gruen">grün</span> und den Rekursionsschritt <span class="orange">orange</span>. <span class="afb">AFB I</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Begriffe definieren</h2><span class="zusatz"><b class="op">Definiere</b> allein, dann <b class="op">vergleicht</b> zu zweit.</span>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="begriffe">
+        <div><div class="begriff">Rekursion</div>
+          <div class="linien" style="--z:2"><span class="loes">Eine Funktion löst ein Problem, indem sie sich selbst für ein kleineres Teilproblem aufruft.</span></div></div>
+        <div><div class="begriff">Basisfall</div>
+          <div class="linien" style="--z:2"><span class="loes">Der einfachste Fall, der direkt und ohne weiteren Aufruf gelöst wird.</span></div></div>
+        <div><div class="begriff">Rekursionsschritt</div>
+          <div class="linien" style="--z:2"><span class="loes">Führt das Problem auf ein kleineres zurück und ruft die Funktion damit erneut auf.</span></div></div>
+        <div><div class="begriff">Terminierung <span class="zusatz">– wann bricht eine Rekursion sicher ab?</span></div>
+          <div class="linien" style="--z:2"><span class="loes">Wenn jeder Aufruf dem Basisfall näher kommt und ihn sicher erreicht.</span></div></div>
+      </div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A3</span><h2>Fehleranalyse</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+<pre class="code fehler"><span class="k">def</span> <span class="f">summe</span>(n):
+    <span class="k">return</span> summe(n - <span class="z">1</span>) + n</pre>
+        <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b>, was beim Aufruf <code>summe(3)</code> passiert, und <b class="op">begründe</b> es. <span class="afb">AFB II</span></p>
+      </div>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">summe(3) ruft summe(2), summe(1), summe(0), summe(−1) … auf, ohne je anzuhalten, weil der Basisfall fehlt. Nach ca. 1000 Aufrufen bricht Python mit einem RecursionError ab.</span></div>
+      <p class="teil"><span class="tb">b)</span>Die korrigierte Version enthält den Basisfall <code>if n == 1: return 1</code>. <b class="op">Erläutere</b>, was bei <code>summe(0)</code> passiert, und <b class="op">entwickle</b> eine robustere Lösung. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">summe(0) springt am Basisfall vorbei und läuft wieder endlos. Robuster: <code>if n &lt;= 0: return 0</code> (oder einen Fehler für n &lt; 1 auslösen).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rekursion verfolgen, implementieren, vergleichen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Den Aufrufstapel (Call Stack) nachvollziehen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> für den Aufruf <code>summe(4)</code>, worauf jeder Aufruf wartet und welchen Wert er zurückgibt. <span class="afb">AFB II</span></p>
+      <svg width="660" height="137" viewBox="0 0 690 137" aria-label="Aufrufstapel von summe(4)">
+        <defs>
+          <marker id="pfeil-blau" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3F8CF0"/></marker>
+          <marker id="pfeil-orange" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F2A12E"/></marker>
+        </defs>
+        <!-- Pfeile -->
+        <line x1="40" y1="130" x2="40" y2="10" stroke="#3F8CF0" stroke-width="3" marker-end="url(#pfeil-blau)"/>
+        <text x="150" y="62" text-anchor="end" font-size="12.5" font-weight="600" fill="#1F63C6">Aufrufe</text>
+        <text x="150" y="77" text-anchor="end" font-size="11" fill="#1F63C6">Stapel wächst</text>
+        <line x1="650" y1="8" x2="650" y2="124" stroke="#F2A12E" stroke-width="3" stroke-dasharray="8 4" marker-end="url(#pfeil-orange)"/>
+        <text x="555" y="62" font-size="12.5" font-weight="600" fill="#C77A0A">Rückgaben</text>
+        <text x="555" y="77" font-size="11" fill="#C77A0A">Stapel schrumpft</text>
+        <!-- Stapel: oben summe(1) -->
+        <g font-size="12">
+          <rect x="165" y="4" width="380" height="27" rx="4" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.2"/>
+          <rect x="165" y="37" width="380" height="27" rx="4" fill="#fff" stroke="#3F8CF0" stroke-width="1.2"/>
+          <rect x="165" y="70" width="380" height="27" rx="4" fill="#fff" stroke="#3F8CF0" stroke-width="1.2"/>
+          <rect x="165" y="103" width="380" height="27" rx="4" fill="#fff" stroke="#3F8CF0" stroke-width="1.2"/>
+          <text x="178" y="22" class="mono" font-weight="700" fill="#1F2433">summe(1)</text><text x="258" y="22" fill="#5B6272" font-size="11.5">wartet auf:</text><text x="410" y="22" fill="#5B6272" font-size="11.5">gibt zurück:</text>
+          <line x1="320" y1="25" x2="398" y2="25" stroke="#1F2433" stroke-width="1.3"/><line x1="480" y1="25" x2="535" y2="25" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="359" y="21" class="loes mono" text-anchor="middle" font-size="11.5">–</text><text x="507" y="21" class="loes mono" text-anchor="middle" font-size="11.5">1</text>
+          <text x="178" y="55" class="mono" font-weight="700" fill="#1F2433">summe(2)</text><text x="258" y="55" fill="#5B6272" font-size="11.5">wartet auf:</text><text x="410" y="55" fill="#5B6272" font-size="11.5">gibt zurück:</text>
+          <line x1="320" y1="58" x2="398" y2="58" stroke="#1F2433" stroke-width="1.3"/><line x1="480" y1="58" x2="535" y2="58" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="359" y="54" class="loes mono" text-anchor="middle" font-size="11.5">summe(1)</text><text x="507" y="54" class="loes mono" text-anchor="middle" font-size="11.5">3</text>
+          <text x="178" y="88" class="mono" font-weight="700" fill="#1F2433">summe(3)</text><text x="258" y="88" fill="#5B6272" font-size="11.5">wartet auf:</text><text x="410" y="88" fill="#5B6272" font-size="11.5">gibt zurück:</text>
+          <line x1="320" y1="91" x2="398" y2="91" stroke="#1F2433" stroke-width="1.3"/><line x1="480" y1="91" x2="535" y2="91" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="359" y="87" class="loes mono" text-anchor="middle" font-size="11.5">summe(2)</text><text x="507" y="87" class="loes mono" text-anchor="middle" font-size="11.5">6</text>
+          <text x="178" y="121" class="mono" font-weight="700" fill="#1F2433">summe(4)</text><text x="258" y="121" fill="#5B6272" font-size="11.5">wartet auf:</text><text x="410" y="121" fill="#5B6272" font-size="11.5">gibt zurück:</text>
+          <line x1="320" y1="124" x2="398" y2="124" stroke="#1F2433" stroke-width="1.3"/><line x1="480" y1="124" x2="535" y2="124" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="359" y="120" class="loes mono" text-anchor="middle" font-size="11.5">summe(3)</text><text x="507" y="120" class="loes mono" text-anchor="middle" font-size="11.5">10</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib an</b>, wie viele Aufrufe höchstens gleichzeitig auf dem Stapel liegen. <b class="op">Erkläre</b> die Folgen für große <em>n</em>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Höchstens n Aufrufe. Für sehr große n wird der Stapel zu groß: Python bricht ab etwa 1000 Aufrufen mit RecursionError ab.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Implementierung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Würfeltreppe rekursiv. <span class="afb">AFB II</span></p>
+          <div class="codefeld mt">
+            <div class="kopfzeile"><span class="k">def</span> summe_rekursiv(n):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if n == 1:
+        return 1
+    return summe_rekursiv(n - 1) + n</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Transfer: <b class="op">Stelle</b> die Rekursionsgleichung für <em>n</em>! = 1 · 2 · … · <em>n</em> <b class="op">auf</b> und <b class="op">implementiere</b> sie. <span class="afb">AFB III</span></p>
+          <div class="fall">
+            <span class="lhs">n! =</span><span class="klammer"></span>
+            <div class="zeilen">
+              <div class="zeile"><span class="feld-l"><span class="loes">1</span></span><span class="bed">für n = 1</span></div>
+              <div class="zeile"><span class="feld-l"><span class="loes">n · (n − 1)!</span></span><span class="bed">für n &gt; 1</span></div>
+            </div>
+          </div>
+          <div class="codefeld mt-s">
+            <div class="kopfzeile"><span class="k">def</span> fakultaet(n):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if n == 1:
+        return 1
+    return n * fakultaet(n - 1)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Iteration vs. Rekursion</h2><span class="zusatz">Iteration = Wiederholung mit einer Schleife</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 245px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">summe_iterativ</span>(n):
+    ergebnis = <span class="z">0</span>
+    <span class="k">for</span> i <span class="k">in</span> range(<span class="z">1</span>, n + <span class="z">1</span>):
+        ergebnis = ergebnis + i
+    <span class="k">return</span> ergebnis</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Lege</b> eine Tracetabelle für <code>summe_iterativ(4)</code> <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert mt-s">
+            <tr><td class="k">i</td><td class="mono">–</td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td><span class="loes">4</span></td></tr>
+            <tr><td class="k">ergebnis</td><td class="mono">0</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td><span class="loes">6</span></td><td><span class="loes">10</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> beide Ansätze zu zweit. <span class="afb">AFB II</span></p>
+      <table class="raster">
+        <tr><th style="width:29%">Kriterium</th><th>Iteration</th><th>Rekursion</th></tr>
+        <tr><td>Wiederholung durch …</td><td><span class="loes">Schleife</span></td><td><span class="loes">Selbstaufruf der Funktion</span></td></tr>
+        <tr><td>Abbruch durch …</td><td><span class="loes">Schleifenbedingung</span></td><td><span class="loes">Basisfall</span></td></tr>
+        <tr><td>Speicherbedarf</td><td><span class="loes">konstant</span></td><td><span class="loes">wächst mit n (Aufrufstapel)</span></td></tr>
+        <tr><td>typische Fehlerquelle</td><td><span class="loes">falsche Grenzen, Endlosschleife</span></td><td><span class="loes">fehlender Basisfall, Stapelüberlauf</span></td></tr>
+        <tr><td>besonders geeignet für …</td><td><span class="loes">einfache Zählvorgänge</span></td><td><span class="loes">Bäume, Ordner, Teile und herrsche</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, warum man <code>summe(n)</code> iterativ berechnet, und <b class="op">nenne</b> ein Problem, das rekursiv natürlicher ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Iterativ braucht konstanten Speicher und keinen Stapel; die Formel rechnet sofort. Natürlicher rekursiv: Ordnerstrukturen durchsuchen, Türme von Hanoi.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
