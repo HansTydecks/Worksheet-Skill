@@ -24,7 +24,7 @@ arbeitsblatt/
   assets/vorlage.html      Bausteinkatalog / Startvorlage
   assets/fonts/            Inter, JetBrains Mono (SIL OFL)
   scripts/render.cjs       HTML → Arbeitsblatt-PDF + Musterlösungs-PDF + Vorschaubilder, mit Prüfungen
-  beispiele/rekursion.html Nachbau des Positivbeispiels
+  beispiele/                Nachbau des Positivbeispiels (Rekursion) und fachfremdes Beispiel (Fotosynthese), je mit PDFs
 ```
 
 ## Installation

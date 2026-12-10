@@ -78,6 +78,11 @@ function prepareAndCheck(mode) {
   const thema = body.dataset.thema || '';
   const url = (body.dataset.url || '').trim();
   const seiten = [...document.querySelectorAll('.seite')];
+  const bezeichnung = (el) => {
+    const b = el.querySelector('.badge');
+    if (b) return b.textContent.trim();
+    return el.className ? '.' + el.className.split(' ')[0] : el.tagName.toLowerCase();
+  };
   const n = seiten.length;
   const meldungen = [];
 
@@ -121,10 +126,29 @@ function prepareAndCheck(mode) {
       rechts.textContent = `Seite ${i + 1}`;
       fuss.append(links, rechts);
     }
-    // Überlauf der Seite
+    // Überlauf und Füllgrad der Seite (Subpixel-genau, mit Angabe der betroffenen Bausteine)
     const inhalt = s.querySelector(':scope > .inhalt');
-    if (inhalt && inhalt.scrollHeight > inhalt.clientHeight + 1) {
-      meldungen.push(`ÜBERLAUF Seite ${i + 1}: Inhalt ist ${Math.round(inhalt.scrollHeight - inhalt.clientHeight)} px (≈ ${((inhalt.scrollHeight - inhalt.clientHeight) * 0.2646).toFixed(0)} mm) zu hoch.`);
+    if (inhalt) {
+      const ir = inhalt.getBoundingClientRect();
+      let maxBottom = ir.top;
+      const abgeschnitten = [];
+      for (const c of inhalt.children) {
+        const r = c.getBoundingClientRect();
+        if (r.bottom > ir.bottom + 0.5) {
+          abgeschnitten.push(`${bezeichnung(c)}${r.top >= ir.bottom - 1 ? ' (ganz unsichtbar)' : ' (unten abgeschnitten)'}`);
+        }
+        // natürliche Höhe: bei .wachsen-Karten zählt der Inhalt, nicht der gestreckte Rahmen
+        let b = r.bottom;
+        if (c.classList.contains('wachsen') && c.lastElementChild) b = c.lastElementChild.getBoundingClientRect().bottom + 10;
+        maxBottom = Math.max(maxBottom, b);
+      }
+      if (abgeschnitten.length) {
+        const zuviel = Math.max(...[...inhalt.children].map((c) => c.getBoundingClientRect().bottom)) - ir.bottom;
+        meldungen.push(`ÜBERLAUF Seite ${i + 1}: ${Math.ceil(zuviel)} px (≈ ${Math.ceil(zuviel * 0.2646)} mm) zu viel. Betroffen: ${abgeschnitten.join(', ')}.`);
+      } else {
+        const fuellung = (maxBottom - ir.top) / ir.height;
+        if (fuellung < 0.85) meldungen.push(`HINWEIS Seite ${i + 1}: nur zu ${Math.round(fuellung * 100)} % gefüllt – Schreibraum vergrößern oder Aufgabe ergänzen.`);
+      }
     }
   });
 
@@ -147,7 +171,7 @@ function prepareAndCheck(mode) {
     if (/\b(Name|Klasse|Datum)\s*:/.test(text)) meldungen.push('STIL: Name/Klasse/Datum-Feld gefunden – wird nicht gewünscht.');
     document.querySelectorAll('.aufgabe').forEach((a) => {
       const nr = a.querySelector('.badge') ? a.querySelector('.badge').textContent : '?';
-      if (!a.querySelector('.op')) meldungen.push(`STIL: Aufgabe ${nr} enthält keinen fett markierten Operator (<b class="op">).`);
+      if (!a.querySelector('.op')) meldungen.push(`STIL: Aufgabe ${nr} enthält keinen fett markierten Operator (<b class="op">) – auch Reflexionskarten brauchen einen Arbeitsauftrag.`);
       if (!a.querySelector('.sozial')) meldungen.push(`HINWEIS: Aufgabe ${nr} hat keine Sozialform-Kennzeichnung.`);
       a.querySelectorAll('.teil').forEach((t) => {
         if (!t.querySelector('.afb') && !a.querySelector(':scope > header .afb')) {
@@ -155,9 +179,15 @@ function prepareAndCheck(mode) {
         }
       });
     });
+    document.querySelectorAll('.einstieg').forEach((e) => {
+      if (!e.querySelector('.op')) meldungen.push('STIL: Der Einstieg enthält keinen fett markierten Operator.');
+    });
     if (!url) meldungen.push('INFO: Keine data-url angegeben – Fußzeile zeigt nur das Thema.');
   }
-  return { seiten: n, meldungen: [...new Set(meldungen)] };
+  // Layout-Fingerabdruck: Position aller Bausteine (für den Vergleich AB ↔ Lösung)
+  const layout = [...document.querySelectorAll('.seite .inhalt > *, .titelzeile h1')]
+    .map((el) => { const r = el.getBoundingClientRect(); return `${bezeichnung(el)}:${Math.round(r.top)}:${Math.round(r.height)}`; });
+  return { seiten: n, meldungen: [...new Set(meldungen)], layout };
 }
 
 (async () => {
@@ -168,12 +198,12 @@ function prepareAndCheck(mode) {
   try {
     browser = await chromium.launch();
   } catch (e) {
-    const alt = '/opt/pw-browsers/chromium';
     console.error('Chromium-Start fehlgeschlagen: ' + e.message.split('\n')[0] + '\nFalls nötig: npx playwright install chromium');
     process.exit(2);
   }
   const css = fontFaces() + '\n' + fs.readFileSync(cssPath, 'utf8');
   let fehler = false;
+  const layouts = {};
 
   for (const mode of ['schueler', 'loesung']) {
     const ctx = await browser.newContext({ deviceScaleFactor: 1.5 });
@@ -183,11 +213,19 @@ function prepareAndCheck(mode) {
     await page.evaluate(() => document.fonts.ready);
     const res = await page.evaluate(prepareAndCheck, mode);
 
+    layouts[mode] = res.layout;
+    if (mode === 'loesung') {
+      const a = layouts.schueler, b = res.layout;
+      const diff = a.findIndex((x, k) => x !== b[k]);
+      if (a.length !== b.length || diff >= 0) {
+        res.meldungen.push(`LAYOUT: Musterlösung weicht vom Arbeitsblatt ab (ab ${b[Math.max(diff, 0)] || 'Ende'}). Lösungsinhalte dürfen keinen zusätzlichen Platz belegen (.nur-loesung vermeiden).`);
+      }
+    }
     const label = mode === 'schueler' ? 'Arbeitsblatt' : 'Musterlösung';
     console.log(`\n${label}: ${res.seiten} Seite(n)`);
     for (const m of res.meldungen) {
       console.log('  ' + m);
-      if (/^(ÜBERLAUF|LÖSUNG ZU LANG|STIL)/.test(m)) fehler = true;
+      if (/^(ÜBERLAUF|LÖSUNG ZU LANG|STIL|LAYOUT)/.test(m)) fehler = true;
     }
 
     const pdfName = mode === 'schueler' ? `${name}.pdf` : `${name}_Musterloesung.pdf`;

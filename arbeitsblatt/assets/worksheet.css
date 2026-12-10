@@ -103,12 +103,13 @@ body {
 }
 .seitenzahl { font-size: 11px; color: var(--grau); white-space: nowrap; }
 .ml-badge {
-  display: none;
+  display: inline-block;
+  visibility: hidden;   /* Platz immer reserviert → gleicher Umbruch in AB und Lösung */
   font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
   color: var(--loesung); border: 1.5px solid var(--loesung); border-radius: 4px;
   padding: 1px 6px; white-space: nowrap; align-self: center;
 }
-body.loesung .ml-badge { display: inline-block; }
+body.loesung .ml-badge { visibility: visible; }
 
 /* Inhalt */
 .inhalt {
@@ -323,6 +324,28 @@ body.loesung .afb { visibility: visible; color: var(--loesung); border-color: #E
 }
 .fall .bed { font-size: 12px; color: var(--grau); white-space: nowrap; min-width: 62px; position: relative; top: -10px; }
 
+/* Wort-/Reaktionsgleichung mit beschriftetem Pfeil
+   <div class="gleichung"><span>Kohlenstoffdioxid + Wasser</span>
+     <span class="pfeil"><span class="oben">Lichtenergie</span><span class="unten">Chlorophyll</span></span>
+     <span class="luecke"><span class="loes">Traubenzucker</span></span> + …</div> */
+.gleichung {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 6px 10px; margin: 2px 0 4px; font-size: 12.5px;
+}
+.gleichung .pfeil {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 90px; font-size: 10.5px; color: var(--grau); line-height: 1.2;
+}
+.gleichung .pfeil::before {
+  content: ""; order: 1; align-self: stretch; height: 9px; margin: 0;
+  background:
+    linear-gradient(var(--navy), var(--navy)) left center / calc(100% - 8px) 1.5px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M0 0L9 4.5L0 9Z' fill='%231F2433'/%3E%3C/svg%3E") right center / 9px 9px no-repeat;
+}
+.gleichung .pfeil .oben { order: 0; }
+.gleichung .pfeil .unten { order: 2; }
+.gleichung .luecke { min-width: var(--b, 32mm); }
+
 /* ---------- Code ---------------------------------------------------------- */
 
 pre.code {
@@ -388,6 +411,9 @@ table.raster th, table.raster td {
 table.raster th { background: var(--flaeche); font-weight: 600; }
 table.raster td.k, table.raster th.k { font-weight: 600; background: var(--flaeche); }
 table.raster.zentriert td:not(:first-child) { text-align: center; }
+table.raster td.mitte, table.raster th.mitte { text-align: center; }
+/* Ankreuzzelle (z. B. richtig/falsch): <td class="kreuz"><span class="loes">✗</span></td> */
+table.raster td.kreuz, table.raster th.kreuz { text-align: center; width: 34px; font-weight: 700; }
 table.raster.hoch td { height: 36px; }
 table.raster .mono, table.raster td.mono { font-family: var(--mono); font-size: 12px; }
 
@@ -412,7 +438,7 @@ table.raster .mono, table.raster td.mono { font-family: var(--mono); font-size: 
   padding: 10px 14px;
   font-size: 12.5px;
 }
-.info .quelle { display: block; margin-top: 4px; font-size: 10.5px; color: var(--grau); }
+.quelle { display: block; margin-top: 4px; font-size: 10.5px; color: var(--grau); }
 
 /* Tipp, klein, für gestufte Hilfen */
 .tipp {
@@ -479,4 +505,10 @@ body.loesung .nur-loesung { display: block; color: var(--loesung); font-size: 11
 body.loesung span.nur-loesung { display: inline; }
 /* In SVG-Grafiken: <text class="loes">…</text> */
 svg .loes { visibility: hidden; }
-body.loesung svg .loes { visibility: visible; fill: var(--loesung); }
+body.loesung svg .loes { visibility: visible; }
+/* Nur Texte werden automatisch rot. Formen in <g class="loes"> brauchen eigenes
+   stroke="#C0262D" bzw. fill="none"/fill="#FBEAEA". */
+body.loesung svg text.loes, body.loesung svg .loes text { fill: var(--loesung); }
+
+/* SVG im Fließtext (z. B. Symbol in einem Satz) */
+svg.inline { display: inline-block !important; vertical-align: middle; }

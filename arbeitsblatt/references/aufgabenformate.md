@@ -13,7 +13,7 @@ Ein gutes Arbeitsblatt wechselt Formate und Sozialformen ab und folgt einem Boge
 | Transfer | Auf Neues übertragen (AFB III) | neues Beispiel, Implementierung, Entwurf, Beurteilung |
 | Reflexion | Lernstand bewusst machen | Selbsteinschätzung, Satzanfänge, Austausch über Strategien |
 
-Nicht jede Phase muss eine eigene Karte sein. Auf zwei Seiten passen typischerweise ein Einstieg und 5–7 Aufgaben.
+Nicht jede Phase muss eine eigene Karte sein. Auf zwei Seiten passen typischerweise ein Einstieg, 4–6 Aufgabenkarten und ein Merkkasten (Platzbudget in `SKILL.md`). Reflexion nur, wenn Platz bleibt; sonst als letzte Teilaufgabe einer Karte.
 
 ## Sozialformen (Kennzeichnung rechts im Aufgabenkopf)
 
@@ -39,15 +39,18 @@ Kooperative Aufträge so formulieren, dass klar ist, **was** ausgetauscht wird u
 | Offene Schreibaufgabe | `.teil` + `.linien` | Linienzahl an erwartete Antwortlänge anpassen |
 | Tabelle/Vergleich | `table.raster` | Kriterien vorgeben, Zellen leer; erste Spalte grau (`td.k`) bei Tracetabellen |
 | Tracetabelle | `table.raster.zentriert` | Startwerte vorgeben, Rest leer |
-| Gleichungsgerüst | `.fall` | Fallunterscheidungen, Rekursionsgleichungen, Funktionsdefinitionen |
+| Gleichungsgerüst | `.fall` | Fallunterscheidungen, Rekursionsgleichungen, Funktionsdefinitionen (Monospace) |
+| Wort-/Reaktionsgleichung | `.gleichung` + `.pfeil` (`.oben`, `.unten`) + `.luecke` | Chemie, Biologie, Physik; Pfeilbeschriftung oben/unten |
+| Diagramm zeichnen | SVG-Achsenkreuz (Snippet in `grafiken.md`), Lösungssäulen als `<g class="loes">` | Achsen beschriftet vorgeben, Skala vorgeben |
+| Richtig/Falsch mit Berichtigung | `table.raster` mit `th.kreuz`/`td.kreuz` | Kreuz in der Lösung als `<span class="loes">✗</span>` |
 | Zuordnen | `.zuordnen` + `.kaestchen` | Buchstaben eintragen lassen, Reihenfolge mischen |
 | Ankreuzen | `.ankreuzen` (+ `.richtig` für Lösung) | Mehrfachauswahl klar ankündigen („Kreuze alle zutreffenden an“) |
 | Fehleranalyse | `pre.code.fehler` oder Material mit Fehler | Fehler finden, erklären, korrigieren (II–III) |
 | Code schreiben | `.codefeld` | Kopfzeile vorgeben, gestrichelte Zeilen |
 | Skizze/Diagramm | `.feld.kariert` (`--h`) | für Zeichnungen, Graphen, Mindmaps |
-| Material/Quelle | `.info` + `.quelle` | Quelle immer angeben |
+| Material/Quelle | `.info` + `.quelle` | Quelle immer angeben; `.quelle` funktioniert überall (auch im Einstieg) |
 | Gestufte Hilfe | `.tipp` | Differenzierung ohne Extrablatt |
-| Selbsteinschätzung | `table.skala` | 2–4 „Ich kann …“-Zeilen passend zu den Zielen |
+| Selbsteinschätzung | `table.skala` | 2–4 „Ich kann …“-Zeilen passend zu den Zielen; die Karte braucht trotzdem einen Auftrag mit Operator („**Schätze** ein, wie sicher du …“) |
 
 ## Differenzierung
 

@@ -13,6 +13,8 @@ Orientiert an den Operatorenlisten der KMK-Bildungsstandards und den Abiturvorga
 | wiedergeben, zusammenfassen | Inhalte auf das Wesentliche reduziert und in eigenen Worten darstellen |
 | ergänzen, vervollständigen | Lücken in Text, Tabelle, Grafik oder Code füllen |
 | markieren, kennzeichnen | Stellen in Text, Grafik oder Code hervorheben |
+| ankreuzen | zutreffende Antwort(en) aus Vorgaben auswählen |
+| eintragen, einzeichnen | Werte, Begriffe oder Elemente in Tabelle, Diagramm oder Skizze übernehmen |
 | zuordnen, ordnen | Begriffe, Aussagen oder Elemente einander bzw. einer Struktur zuweisen |
 | skizzieren | Sachverhalt grafisch vereinfacht und auf das Wesentliche reduziert darstellen |
 | notieren, aufschreiben | Ergebnis, Beobachtung oder Gedanken knapp festhalten |
@@ -33,7 +35,9 @@ Orientiert an den Operatorenlisten der KMK-Bildungsstandards und den Abiturvorga
 | strukturieren, gliedern | Inhalte nach Kriterien ordnen (Mindmap, Tabelle, Diagramm) |
 | implementieren | Algorithmus oder Modell in einer Programmiersprache umsetzen (Informatik) |
 | nachvollziehen, verfolgen | Ablauf schrittweise durchführen und dokumentieren (z. B. Tracetabelle) |
-| auswerten | Daten, Beobachtungen oder Ergebnisse zusammenführen und deuten |
+| auswerten | Daten, Beobachtungen oder Ergebnisse zusammenführen und deuten (z. B. als Je-desto-Satz) |
+| berichtigen, korrigieren | Fehler in Aussage, Rechnung oder Code finden und richtigstellen |
+| darstellen (Daten) | Messwerte als Diagramm oder Tabelle aufbereiten (I bis II) |
 | begründen | Aussage durch Argumente, Regeln oder Belege stützen (II bis III) |
 | interpretieren, deuten | Zusammenhänge sinnvoll erklären, Bedeutung herausarbeiten (II bis III) |
 
@@ -52,6 +56,10 @@ Orientiert an den Operatorenlisten der KMK-Bildungsstandards und den Abiturvorga
 | reflektieren | eigenes Vorgehen oder Ergebnis kritisch betrachten und Konsequenzen ableiten |
 | optimieren, verbessern | bestehende Lösung nach Kriterien weiterentwickeln |
 | beweisen, widerlegen | Aussage mit logischen Schlüssen allgemein bestätigen bzw. ein Gegenbeispiel finden |
+
+## AFB bestimmen
+
+Der Operator gibt den Ausgangspunkt. Entscheidend ist, ob die Lernenden Bekanntes wiedergeben (I), Bekanntes auf neues Material anwenden (II) oder ohne Vorbild urteilen bzw. etwas Neues entwickeln (III). Beispiele: „**Beschreibe** die Abbildung“ ist I; „**Beschreibe** den Zusammenhang, den die Messwerte zeigen“ ist II, besser gleich „**Werte** die Messwerte **aus**“. „**Erkläre** den Begriff aus dem Unterricht“ ist I–II; „**Erkläre** ein neues Phänomen mit dem Modell“ ist II.
 
 ## Hinweise
 

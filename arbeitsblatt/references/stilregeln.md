@@ -13,6 +13,7 @@ Diese Regeln gelten für jedes Arbeitsblatt. Das Designsystem (`assets/worksheet
 | Kein Name/Klasse/Datum | Wird nie eingefügt. |
 | Einstieg | Graue Box mit Badge „Einstieg“, links Grafik, rechts kurzer Impuls und Arbeitsauftrag. |
 | Aufgaben | Karten mit Badge „A1“, „A2“ … fortlaufend über alle Seiten. Titel benennt Inhalt oder Methode („Fehleranalyse“, „Begriffe definieren“). Rechts im Kopf die Sozialform. Reflexionskarte bekommt Badge „R“. |
+| Kicker | „FACH · BEREICH“, z. B. „Biologie · Stoffwechsel der Pflanzen“. Die Jahrgangsstufe nur auf Wunsch. |
 | Merkkasten | Dunkel umrandet, Badge „Merke“. Das ist die Sicherung, die die Mitschrift ersetzt. Pro Blatt mindestens ein Merkkasten oder ein Definitionsraster. |
 | Fuß | Links: Website-Link + „· Thema“ (nur wenn eine URL angegeben ist, sonst nur das Thema). Rechts: „Seite n“. Wird automatisch erzeugt. |
 | Füllung | Jede Seite soll zu 85–100 % gefüllt sein. Die letzte Karte einer Seite bekommt bei Bedarf `class="aufgabe wachsen"`, damit der Rahmen bis zum Fuß reicht. Bei viel Leerraum: Linien ergänzen oder eine Aufgabe nachziehen. |
@@ -23,7 +24,7 @@ Inter (Sans Serif) für alles, JetBrains Mono für Code, Funktionsnamen und Form
 
 ## Arbeitsaufträge formulieren
 
-1. **Operator zuerst und fett**: `<b class="op">Beschreibe</b>, wie …`. Trennbare Verben: beide Teile fett (`<b class="op">Stelle</b> … <b class="op">auf</b>`).
+1. **Operator zuerst und fett**: `<b class="op">Beschreibe</b>, wie …`. Trennbare Verben: beide Teile fett (`<b class="op">Stelle</b> … <b class="op">auf</b>`). Ein kurzer Situations- oder Materialsatz darf vor dem Auftrag stehen („Die korrigierte Version enthält … **Erläutere**, …“); der Auftragssatz selbst beginnt mit dem Operator.
 2. **Eine Handlung pro Satz**, höchstens zwei Operatoren pro Teilaufgabe.
 3. **Du-Form** bei Einzelarbeit („Beschreibe“), **Ihr-Form** bei Partner- und Gruppenarbeit („Vergleicht“, „Tauscht … aus“).
 4. **Kurze, eindeutige Sätze** (Richtwert unter 20 Wörter). Kein Schachtelsatz, keine doppelte Verneinung.
